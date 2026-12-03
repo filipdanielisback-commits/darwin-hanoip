@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "device": "hanoip",
+  "components": [
+    {"component": "Moto G60 device audit", "status": "CONFIRMED", "evidence": ["docs/MOTO-G60-AUDIT.md#device-identity"]},
+    {"component": "ARM64 architecture", "status": "CONFIRMED", "evidence": ["docs/MOTO-G60-AUDIT.md#device-identity", "https://github.com/motorola-sm6150-devs/device_motorola_hanoip/blob/lineage-20/BoardConfig.mk"]},
+    {"component": "Wi-Fi", "status": "W.I.P.", "evidence": ["docs/hardware/WIFI.md#observed-android-evidence"]},
+    {"component": "Bluetooth", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Display", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Touchscreen", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "GPU", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Audio", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Storage", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "USB", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Battery and charging", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Sensors", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Camera", "status": "NOT INVESTIGATED", "evidence": []},
+    {"component": "Cellular modem", "status": "NOT INVESTIGATED", "evidence": []}
+  ]
+}
