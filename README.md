@@ -36,7 +36,7 @@ We link to upstream source instead of copying Apple's source tree into this repo
 
 ## Current status
 
-The repository is documentation and planning only. The first technical milestone is to establish a reproducible, emulator-only XNU research environment. No Moto G60 boot image or installer is provided.
+The repository is research documentation and host-side metadata validation only; it has no kernel or device implementation. The first kernel milestone is to establish a reproducible, emulator-only XNU research environment. No Moto G60 boot image or installer is provided.
 
 ## Safety and legal boundaries
 
@@ -49,3 +49,31 @@ The repository is documentation and planning only. The first technical milestone
 ## Disclaimer
 
 This is an independent educational research project and is not affiliated with or endorsed by Apple or Motorola. “iOS 26 compatibility” is an investigation target, not a claim of compatibility or a promise that iOS 26, App Store apps, Apple services, or phone hardware will work.
+
+## Moto G60 audit and current evidence
+
+The initial read-only audit for Motorola Moto G60 model XT2135-2 (`hanoip`) is recorded in [the device audit](docs/MOTO-G60-AUDIT.md). The audit details, including the reported Android 12 reference and ARM64 architecture, were supplied to the project; no handset was connected during this work. Reported Android WLAN evidence includes `wlan0`, `p2p0`, Qualcomm ICNSS, and the module filename `qca_cld3_wlan.ko`. The exact Wi-Fi chipset is unknown, and Darwin/XNU Wi-Fi support is not implemented or tested.
+
+See the [hardware compatibility tracker](docs/HARDWARE-COMPATIBILITY.md), [Wi-Fi investigation](docs/hardware/WIFI.md), [ARM64/XNU platform assessment](docs/architecture/ARM64-PORTING.md), and [boot research](docs/BOOT_ARCHITECTURE.md). The public Android device tree is cited as Android build context only; it is not an XNU port or proof of the installed Android 12 boot layout.
+
+## Research metadata validation
+
+The machine-readable target profile and compatibility records are under `devices/hanoip/`. The Python validator checks allowed status labels, evidence requirements, the required component list, and consistency between JSON and the Markdown table. It performs no device or network access:
+
+```sh
+python tools/validate_compatibility.py
+python -m unittest discover -s tests -v
+```
+
+These host-side checks validate project metadata only. They do not build XNU, test hardware, or establish that any component is supported.
+
+## Repository layout additions
+
+```text
+devices/hanoip/       Target identity and compatibility data
+docs/hardware/        Component-specific hardware research
+docs/architecture/    XNU and ARM64 platform analysis
+tools/                Read-only research metadata validation
+tests/                Host-side validator tests
+```
+
