@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "device": {
+    "manufacturer": "Motorola",
+    "name": "Moto G60",
+    "model": "XT2135-2",
+    "codename": "hanoip",
+    "architecture": "arm64",
+    "reference_os": "Android 12",
+    "identity_evidence": "Owner-supplied initial audit; not independently read from a handset in this session.",
+    "adb_evidence": "See ../../docs/MOTO-G60-AUDIT.md. Observations were supplied with the audit; no device was connected in this session."
+  },
+  "public_android_context": {
+    "repository": "https://github.com/motorola-sm6150-devs/device_motorola_hanoip",
+    "branch": "lineage-20",
+    "scope_note": "Community Android build configuration for hanoip; not a verified description of the installed Android 12 image or every XT2135-2 hardware revision."
+  },
+  "limitations": [
+    "Exact SoC and revision are not established by this project audit.",
+    "No Darwin/XNU kernel has been built or booted on this device.",
+    "No proprietary firmware or restricted device files are included."
+  ]
+}
