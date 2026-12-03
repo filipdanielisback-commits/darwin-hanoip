@@ -39,3 +39,24 @@ Only proceed if the feasibility report identifies a lawful, technically credible
 ## Explicitly not promised
 
 A bootable Moto G60 image, iOS 26 user space, Apple services, App Store, activation, cellular, camera, GPU acceleration, Wi-Fi, Bluetooth, touchscreen, or battery reporting. Each would require separate evidence and implementation.
+
+## Device-specific milestone status
+
+This status map connects the project phases above to the current Moto G60 evidence. Only the initial audit milestone is confirmed; research notes and plans do not count as implementation or hardware testing.
+
+| Milestone | Status | Evidence or gate |
+|---|---|---|
+| 1. Moto G60 device audit | CONFIRMED | [Owner-supplied audit record](MOTO-G60-AUDIT.md); ADB observations were not re-collected in this session |
+| 2. Hardware compatibility investigation | W.I.P. | [Compatibility tracker](HARDWARE-COMPATIBILITY.md); Wi-Fi evidence only so far |
+| 3. Darwin/XNU source investigation | W.I.P. | [Upstream XNU notes](UPSTREAM_XNU.md); snapshot inspected, no build baseline selected |
+| 4. ARM64 compatibility research | W.I.P. | [ARM64 platform assessment](architecture/ARM64-PORTING.md) |
+| 5. Boot architecture research | W.I.P. | [Boot architecture notes](BOOT_ARCHITECTURE.md); production handoff remains unknown |
+| 6. Kernel adaptation | NOT IMPLEMENTED | No Moto-specific XNU kernel changes exist |
+| 7. Initial boot development | NOT IMPLEMENTED | No bootable artifact or handset boot attempt exists |
+| 8. Hardware driver development | NOT IMPLEMENTED | No Moto G60 Darwin drivers exist |
+| 9. Wi-Fi driver research and implementation | W.I.P. | Android observations recorded; chipset and XNU interface not established; no driver implemented |
+| 10. Hardware testing | NOT INVESTIGATED | No Darwin/XNU hardware test has been performed |
+| 11. Further operating-system integration | NOT IMPLEMENTED | No Darwin user-space integration exists |
+
+Status labels follow [the compatibility tracker](HARDWARE-COMPATIBILITY.md). A milestone changes only when its stated evidence gate is met.
+
