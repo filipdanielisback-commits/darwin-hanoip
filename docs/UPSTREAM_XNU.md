@@ -34,3 +34,12 @@ An ARM64 code path in XNU does not establish support for a Qualcomm-based Motoro
 ## Repository policy
 
 This project links to Apple's upstream repository rather than vendoring a second copy. Do not add proprietary Apple system images, firmware, signing keys, or other restricted materials here. Preserve upstream copyright and license notices for any source excerpts that are legally appropriate to include.
+
+## Initial ARM64 source inspection
+
+For platform research, the public XNU commit [`f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`](https://github.com/apple-oss-distributions/xnu/commit/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea) was inspected. Its commit message names `xnu-12377.1.9`; this snapshot is **not** selected as a Moto G60 build baseline. In particular, it is not evidence that the project has matched a target iOS kernel build.
+
+The [`arm64/start.s`](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/arm64/start.s) entry code consumes XNU boot arguments and builds early virtual/physical mappings; [`arm64/machine_routines.c`](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/arm64/machine_routines.c) starts the machine-dependent bootstrap; [`kern/startup.c`](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/startup.c) orders VM, scheduler, and interrupt-enable phases. These establish ARM64 source paths and interfaces, not Moto G60 support. See [the platform requirements assessment](architecture/ARM64-PORTING.md).
+
+XNU and related Apple open-source repositories have per-file and per-project license conditions. Review the applicable license and notices before adapting source; do not assume public XNU includes proprietary iOS user space, device firmware, private SDKs, or every required platform driver.
+
